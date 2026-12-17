@@ -6,14 +6,16 @@
 
 > 当前版本：**v0.3.4-alpha**　·　KSU 模块名 / LSPosed 模块显示名：**OPAirDrop PMX110**　·　作者：**搞机小白尘**
 
-## 下载
+## 下载（GitHub Releases）
+
+发布页：https://github.com/chen123gg/OPAirDrop-PMX110/releases/tag/v0.3.4-alpha
 
 | 文件 | 说明 |
 |---|---|
-| [`OPAirDrop-PMX110-v0.3.4-alpha.zip`](OPAirDrop-PMX110-v0.3.4-alpha.zip) | KernelSU / Hybrid Mount 主模块（含全部运行文件与伴随 LSPosed APK） |
-| [`OPAirDrop-PMX110-v0.3.3-alpha.zip.sha256`](OPAirDrop-PMX110-v0.3.3-alpha.zip.sha256) | 主模块 SHA-256 |
-| [`OPAirDrop-PMX110.apk`](OPAirDrop-PMX110.apk) | 单一 LSPosed 模块：隔空互传桥接 + OPPO 互传文案 Hook |
-| [`OPAirDrop-PMX110-v0.3.4-source.zip`](OPAirDrop-PMX110-v0.3.4-source.zip) | 本项目脚本、文案 Hook 源码、品牌化打包脚本与文档快照 |
+| [`OPAirDrop-PMX110-v0.3.4-alpha.zip`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.4-alpha/OPAirDrop-PMX110-v0.3.4-alpha.zip) | KernelSU / Hybrid Mount 主模块（含全部运行文件与伴随 LSPosed APK） |
+| [`OPAirDrop-PMX110-v0.3.4-alpha.zip.sha256`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.4-alpha/OPAirDrop-PMX110-v0.3.4-alpha.zip.sha256) | 主模块 SHA-256 |
+| [`OPAirDrop-PMX110.apk`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.4-alpha/OPAirDrop-PMX110.apk) | 单一 LSPosed 模块：隔空互传桥接 + OPPO 互传文案 Hook |
+| [`OPAirDrop-PMX110-v0.3.4-source.zip`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.4-alpha/OPAirDrop-PMX110-v0.3.4-source.zip) | 本项目脚本、文案 Hook 源码、品牌化打包脚本与文档快照 |
 
 主模块 ZIP SHA-256：`9d47bf0fd3fb79aff00366a637a12304f6c10ef32d414736755e782ec4d26019`
 
