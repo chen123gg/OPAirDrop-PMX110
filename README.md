@@ -1,21 +1,21 @@
-# 小白尘·隔空互传（OPAirDrop for PMX110）
+# OPAirDrop PMX110
 
 **作者 / 维护：搞机小白尘**
 
 让 OPPO Find X10 Pro Max（PMX110 / MT6995 / ColorOS 17 / Android 17）通过 OPPO 原生互传界面，与附近开启隔空投送（所有人）的 iPhone、iPad、Mac 互传文件。
 
-> 当前版本：**v0.3.3-alpha**　·　LSPosed 模块显示名：**小白尘·隔空互传**　·　KSU 模块名：**小白尘·隔空互传 PMX110**
+> 当前版本：**v0.3.4-alpha**　·　KSU 模块名 / LSPosed 模块显示名：**OPAirDrop PMX110**　·　作者：**搞机小白尘**
 
 ## 下载
 
 | 文件 | 说明 |
 |---|---|
-| [`Xiaobaichen-AirDrop-PMX110-v0.3.3-alpha.zip`](Xiaobaichen-AirDrop-PMX110-v0.3.3-alpha.zip) | KernelSU / Hybrid Mount 主模块（含全部运行文件与伴随 LSPosed APK） |
+| [`OPAirDrop-PMX110-v0.3.4-alpha.zip`](OPAirDrop-PMX110-v0.3.4-alpha.zip) | KernelSU / Hybrid Mount 主模块（含全部运行文件与伴随 LSPosed APK） |
 | [`OPAirDrop-PMX110-v0.3.3-alpha.zip.sha256`](OPAirDrop-PMX110-v0.3.3-alpha.zip.sha256) | 主模块 SHA-256 |
-| [`Xiaobaichen-AirDrop-OPMX110.apk`](Xiaobaichen-AirDrop-OPMX110.apk) | 单一 LSPosed 模块：隔空互传桥接 + OPPO 互传文案 Hook |
-| [`Xiaobaichen-AirDrop-PMX110-v0.3.3-source.zip`](Xiaobaichen-AirDrop-PMX110-v0.3.3-source.zip) | 本项目脚本、文案 Hook 源码、品牌化打包脚本与文档快照 |
+| [`OPAirDrop-PMX110.apk`](OPAirDrop-PMX110.apk) | 单一 LSPosed 模块：隔空互传桥接 + OPPO 互传文案 Hook |
+| [`OPAirDrop-PMX110-v0.3.4-source.zip`](OPAirDrop-PMX110-v0.3.4-source.zip) | 本项目脚本、文案 Hook 源码、品牌化打包脚本与文档快照 |
 
-主模块 ZIP SHA-256：`5891c00dc499b9bca5a2ea88c27260e01dc5e8cfdbfc30fa6ef3e19da25cb833`
+主模块 ZIP SHA-256：`9d47bf0fd3fb79aff00366a637a12304f6c10ef32d414736755e782ec4d26019`
 
 ## 功能
 
@@ -43,8 +43,8 @@
 ## 安装概要
 
 1. 前置：已 root 的 PMX110（KernelSU 3.3.x）、Zygisk Next、LSPosed、Hybrid Mount（overlay，`disable_umount=true`）。
-2. 用 KernelSU 安装 `Xiaobaichen-AirDrop-PMX110-v0.3.3-alpha.zip`，按提示重启。
-3. 安装并启用同一 ZIP 内 `companion/Xiaobaichen-AirDrop-OPMX110.apk`（LSPosed 中显示为“小白尘·隔空互传”），作用域 `com.coloros.oshare` 与 `com.google.android.mosey`。该 APK 已由本项目私钥签名；若之前装过其他签名版本，需先卸载旧签名版本再装。
+2. 用 KernelSU 安装 `OPAirDrop-PMX110-v0.3.4-alpha.zip`，按提示重启。
+3. 安装并启用同一 ZIP 内 `companion/OPAirDrop-PMX110.apk`（LSPosed 中显示为“OPAirDrop PMX110”），作用域 `com.coloros.oshare` 与 `com.google.android.mosey`。该 APK 已由本项目私钥签名；若之前装过其他签名版本，需先卸载旧签名版本再装。
 4. 打开 OPPO 互传，接收范围选“所有人（10 分钟）”，在 iPhone 的隔空投送面板中选择 `OPPOFindX10ProMax` 即可。
 
 > 完整实现、目录、脚本、调试记录与风险说明见源码压缩包中的 `README.md` 与 `docs/`。
