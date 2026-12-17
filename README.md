@@ -15,7 +15,9 @@
 | [`OPAirDrop-PMX110-v0.3.5-alpha.zip`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.5-alpha/OPAirDrop-PMX110-v0.3.5-alpha.zip) | KernelSU / Hybrid Mount 主模块（含全部运行文件与伴随 LSPosed APK） |
 | [`OPAirDrop-PMX110-v0.3.5-alpha.zip.sha256`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.5-alpha/OPAirDrop-PMX110-v0.3.5-alpha.zip.sha256) | 主模块 SHA-256 |
 | [`OPAirDrop-PMX110.apk`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.5-alpha/OPAirDrop-PMX110.apk) | 单一 LSPosed 模块：隔空互传桥接 + OPPO 互传文案 Hook |
-| [`OPAirDrop-PMX110-v0.3.4-source.zip`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.5-alpha/OPAirDrop-PMX110-v0.3.4-source.zip) | 本项目脚本、文案 Hook 源码、品牌化打包脚本与文档快照 |
+| [`Hybrid-Mount-6.2.6-2168.zip`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.5-alpha/Hybrid-Mount-6.2.6-2168.zip) | **必需前置**：Hybrid Mount 6.2.6 元模块安装包（上游原版，GPL-3.0-only，Hybrid Mount Developers） |
+| [`Hybrid-Mount-6.2.6-2168.zip.sha256`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.5-alpha/Hybrid-Mount-6.2.6-2168.zip.sha256) | Hybrid Mount 安装包 SHA-256 |
+| [`OPAirDrop-PMX110-v0.3.5-source.zip`](https://github.com/chen123gg/OPAirDrop-PMX110/releases/download/v0.3.5-alpha/OPAirDrop-PMX110-v0.3.5-source.zip) | 本项目脚本、文案 Hook 源码、品牌化打包脚本与文档快照 |
 
 主模块 ZIP SHA-256：`8f746ba7f523387a2bb60031acba91e135d1e56383f2092753d07c4b2ce22533`
 
@@ -47,12 +49,53 @@
 - OPPO 端“所有人（10 分钟）”倒计时结束自动转“仅限联系人”后，模块会自动让 AirDrop 休眠；再次需要时重新点“所有人”。
 - 本项目为个人研究与自用移植，非 OPPO、一加、Google、Apple 或上游作者的官方产品。
 
-## 安装概要
+## 安装步骤（必须先装 Hybrid Mount）
 
-1. 前置：已 root 的 PMX110（KernelSU 3.3.x）、Zygisk Next、LSPosed、Hybrid Mount（overlay，`disable_umount=true`）。
-2. 用 KernelSU 安装 `OPAirDrop-PMX110-v0.3.5-alpha.zip`，按提示重启。
-3. 安装并启用同一 ZIP 内 `companion/OPAirDrop-PMX110.apk`（LSPosed 中显示为“OPAirDrop PMX110”），作用域 `com.coloros.oshare` 与 `com.google.android.mosey`。该 APK 已由本项目私钥签名；若之前装过其他签名版本，需先卸载旧签名版本再装。
-4. 打开 OPPO 互传，接收范围选“所有人（10 分钟）”，在 iPhone 的隔空投送面板中选择 `OPPOFindX10ProMax` 即可。
+> **不能跳过 Hybrid Mount。** 国行 PMX110 本身没有完整 Mosey 系统组件；只安装 OPAirDrop 会出现 `ajg is not an interface` 或 AirDrop 不启动。v0.3.5 检测到未挂载会自动安全休眠并写 `env_error.txt`。
+
+### 第一步：安装并配置 Hybrid Mount 6.2.6
+
+1. 在 KernelSU 管理器中安装本 Release 附带的 **`Hybrid-Mount-6.2.6-2168.zip`**（原版上游包，`id=hybrid_mount`，GPL-3.0-only，作者 Hybrid Mount Developers；上游项目 https://github.com/Hybrid-Mount/meta-hybrid_mount ）。不要解压，直接作为 KernelSU 元模块刷入。
+2. 编辑 `/data/adb/hybrid-mount/config.toml`，至少确认：
+
+```toml
+moduledir = "/data/adb/modules"
+overlay_mode = "ext4"
+disable_umount = true
+default_mode = "overlay"
+
+[rules.opairshare_pmx110]
+default_mode = "overlay"
+```
+
+   若 `[rules]` 段已存在，把 `[rules.opairshare_pmx110]` 放在该段下面，不要重复写 `[rules]`。
+3. 在 root 终端执行以下命令并重启（让 KernelSU overlay 对应用命名空间可见）：
+
+```sh
+su -c '/data/adb/ksud feature set kernel_umount 0; /data/adb/ksud feature save'
+su -c '/data/adb/ksu/bin/znctl enforce-denylist disabled'
+```
+
+4. 重启后先验证挂载；两条命令都应存在并输出相近大小：
+
+```sh
+su -c 'ls -l /system_ext/lib64/libmosey_daemon_ffi.so /system_ext/priv-app/MoseyApp/MoseyApp.apk'
+su -c 'dumpsys package com.google.android.mosey | grep -E "versionName|versionCode|codePath"'
+```
+
+   正常值：FFI `2668112` 字节；MoseyApp APK `5143339` 字节；版本 `1.0.927074190 / 27391`；codePath 为 `/system_ext/priv-app/MoseyApp/MoseyApp.apk`。
+
+### 第二步：安装 OPAirDrop PMX110
+
+1. 用 KernelSU 安装 `OPAirDrop-PMX110-v0.3.5-alpha.zip`，按提示重启。
+2. 安装并启用同一 ZIP 内 `companion/OPAirDrop-PMX110.apk`（LSPosed 中显示为“OPAirDrop PMX110”），作用域勾选 `com.coloros.oshare` 与 `com.google.android.mosey`。该 APK 由本项目自行签名；若之前装过不同签名版本需先卸载旧版再装。
+3. 打开 OPPO 互传，接收范围选“所有人（10 分钟）”；在 iPhone / iPad / Mac 的隔空投送面板中选择 `OPPOFindX10ProMax`。
+
+### 安装后仍报错的排查
+
+- 查看 `/data/adb/opairshare_pmx110/env_error.txt` 与 `watchdog.log`。若出现 `BLOCKED preflight`，说明 Hybrid Mount 没把上述两个文件暴露出来，按第一步重新配置后重启；v0.3.5 不会在缺少挂载时反复启动崩溃进程。
+- 若日志 `sharing controller captured:` 后面不是 `bpo@…` 而是其他类名（例如 `car@…`），说明系统仍在运行另一版 MoseyApp；检查是否安装了其它会覆盖 MoseyApp 的模块并移除冲突。
+- 上游 Hybrid Mount 安装包的 SHA-256：`c2c91d098bf8f502ba9429b41dbb8b93e1e3685452d78fda204f837e2b2a7172`。
 
 > 完整实现、目录、脚本、调试记录与风险说明见源码压缩包中的 `README.md` 与 `docs/`。
 
